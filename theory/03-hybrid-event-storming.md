@@ -62,7 +62,7 @@ In Stage 2b, the team walks the canvas against `services/subscriptions/lifecycle
 
 These three disagreements are the delta. They are now the unit of work. Each one is a named, scoped, plausibly tractable refactor. The team does not need to redesign the system; they need to land three specific changes that bring the implementation into alignment with the model the canvas chose.
 
-The case study in this codebook walks the storm in full. The artefacts (`case-study/canvas-events.md`, `case-study/canvas-context-map.md`, `case-study/brownfield-assessment.md`, `case-study/delta-analysis.md`) ship in v1.1 — the storm output is being produced and stress-tested before publication.
+The case study in this codebook walks the storm in full. The artefacts (`case-study/canvas-events.md`, `case-study/canvas-context-map.md`, `case-study/brownfield-assessment.md`, `case-study/delta.md`) ship in v1.1 — the storm output is being produced and stress-tested before publication.
 
 ## Why the delta is the artefact
 
