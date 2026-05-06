@@ -1,0 +1,14 @@
+title: "[Idea] "
+labels: ["discussion", "idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas live as Discussions until they have a clear scope and intent to ship.
+        Substantive PRs without a prior Discussion will usually be redirected here first.
+  - type: textarea
+    attributes:
+      label: The idea
+      description: One paragraph. What, why, and what it would replace.
+    validations:
+      required: true
