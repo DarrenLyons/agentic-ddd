@@ -62,7 +62,7 @@ In Stage 2b, the team walks the canvas against `services/subscriptions/lifecycle
 
 These three disagreements are the delta. They are now the unit of work. Each one is a named, scoped, plausibly tractable refactor. The team does not need to redesign the system; they need to land three specific changes that bring the implementation into alignment with the model the canvas chose.
 
-The case study in this codebook walks the storm in full. See `case-study/canvas-events.md`, `case-study/canvas-context-map.md`, and `case-study/brownfield-assessment.md` for the artefacts, and `case-study/delta-analysis.md` for the delta itself.
+The case study in this codebook walks the storm in full. The artefacts (`case-study/canvas-events.md`, `case-study/canvas-context-map.md`, `case-study/brownfield-assessment.md`, `case-study/delta-analysis.md`) ship in v1.1 — the storm output is being produced and stress-tested before publication.
 
 ## Why the delta is the artefact
 
@@ -76,7 +76,7 @@ The hybrid produces an artefact that the other two do not: a list of named place
 
 The skill that implements this technique is in `toolkit/skills/event-storm/SKILL.md`. It walks Stages 0 through 2b, with framing rules at each stage, verification stamps that the facilitator must apply, and templates for each output artefact.
 
-The case study at `case-study/` is the worked example. It uses SnazzyPay as the synthetic domain, runs the full storm, and produces the artefacts. The case study is the place to look if you want to see what the output of each stage looks like in practice; the skill is the place to look if you want to run a storm yourself.
+The case study at `case-study/` (coming in v1.1) is the worked example. It uses SnazzyPay as the synthetic domain, runs the full storm, and produces the artefacts. The case study is the place to look if you want to see what the output of each stage looks like in practice; the skill is the place to look if you want to run a storm yourself.
 
 The recommendation is to run the case study first as a read-through (about an hour), then run the skill on a real system the team owns. Start small. A single bounded context with one or two known conflations is enough to feel the difference between this technique and a one-room whiteboard storm. Whole-product big-picture storming is a later move; the skill supports it, but the cost is higher and the team should have done at least one focused storm first.
 
