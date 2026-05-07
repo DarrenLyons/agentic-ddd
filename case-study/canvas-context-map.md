@@ -97,7 +97,7 @@ flowchart TB
     subgraph Cores
         SL["Subscription Lifecycle<br/>(structural core)"]
         BO["Billing Outcome<br/>(experiential core)"]
-        TPT["Tax &amp; Proration<br/>Tracking (calc. core)"]
+        TPT["Tax and Proration<br/>Tracking (calc. core)"]
     end
 
     subgraph "Compliance overlay"

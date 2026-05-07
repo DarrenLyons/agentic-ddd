@@ -53,6 +53,13 @@ The pattern recurs. Code review for humans was about catching bugs and sharing k
 
 Some practice inverts. The two most striking: greenfield framing, and brownfield ratification.
 
+|              | Greenfield framing | Brownfield ratification |
+|--------------|--------------------|--------------------------|
+| **Humans**   | Slow — needs senior people in a room for days, often produces partial output | Doable — engineers who lived with the system reconstruct the model from memory |
+| **Agents**   | Fast — produces a coherent first cut from a brief in minutes | Fails silently — the code looks deliberate, the agent has no signal for what was a careful decision and what was typed in haste |
+
+The diagonal is the point. Humans are best at the work agents are worst at, and vice versa.
+
 Greenfield framing is the work of getting from "we want to build a billing system" to "here are the bounded contexts, the events, the language, the tactical patterns". For human teams this was hard. It required senior people in a room for a day or two. The output was often partial — the team had to imagine the system's behaviour before it existed. Junior teams found it especially hard, because they had no priors to draw on.
 
 Agents are good at greenfield framing. Give an agent a brief, and it'll produce a coherent first cut of events, contexts, and language in minutes. It'll be wrong in places — the priors are an average of every billing system the agent has seen — but it'll be coherent enough to argue with. Argument's cheap. A team of one human plus several role-prompted agents can iterate on a domain model in a morning that would have taken a senior team a week.

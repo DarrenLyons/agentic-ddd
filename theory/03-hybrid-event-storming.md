@@ -51,15 +51,15 @@ The hybrid technique runs OOB Stage 1 and brownfield Stage 2 in sequence, with a
 
 ```mermaid
 graph LR
-    Brief[Brief] --> S1[Stage 1<br/>OOB Positions]
-    S1 --> P[5 positions/*.md<br/>Independent role views]
-    P --> S2a[Stage 2a<br/>Canvas Synthesis]
-    S2a --> Cv[canvas-events<br/>canvas-context-map<br/>canvas-hot-spots]
-    Cv --> S2b[Stage 2b<br/>Brownfield Ratification]
-    S2b --> Bf[brownfield-assessment]
-    Cv --> D[The Delta]
+    Brief["Brief"] --> S1["Stage 1<br>OOB Positions"]
+    S1 --> P["5 positions<br>one per role"]
+    P --> S2a["Stage 2a<br>Canvas Synthesis"]
+    S2a --> Cv["canvas-events<br>canvas-context-map<br>canvas-hot-spots"]
+    Cv --> S2b["Stage 2b<br>Brownfield Ratification"]
+    S2b --> Bf["brownfield-assessment"]
+    Cv --> D["The Delta"]
     Bf --> D
-    D --> R[Named, scoped<br/>refactors]
+    D --> R["Named scoped<br>refactors"]
 
     style S1 fill:#5DADE2,stroke:#333,color:#fff
     style S2a fill:#52BE80,stroke:#333,color:#fff

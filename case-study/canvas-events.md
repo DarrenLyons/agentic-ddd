@@ -74,7 +74,7 @@ sequenceDiagram
     participant CP as Customer Profile
     participant SL as Subscription Lifecycle
     participant BO as Billing Outcome
-    participant TPT as Tax &amp; Proration Tracking
+    participant TPT as Tax and Proration Tracking
     participant TR as Tax Rules
     participant PP as Payment Pipeline
     participant CO as Compliance Overlay
