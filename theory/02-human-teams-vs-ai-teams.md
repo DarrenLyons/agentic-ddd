@@ -74,6 +74,11 @@ The inversion's uncomfortable for teams who assumed agents would help them most 
 
 The biggest shift is the bottleneck moving from generation to evaluation.
 
+|              | Generation (writing code) | Evaluation (judging code) |
+|--------------|----------------------------|----------------------------|
+| **Human teams** | Expensive — the bottleneck most engineering practice was organised around | Cheap — code review and testing were a smaller share of the cycle |
+| **Agent teams** | Free — agents produce more code than the team can review, on demand | Expensive — the new bottleneck; the team must judge whether the code is right |
+
 In a human team the rate-limiting step was writing code. Most engineering practice — pair programming, code review, sprint planning, story estimation, all of it — was organised around the constraint that writing code was expensive. The team optimised for getting the right code written. Evaluation (code review, testing, QA) was a smaller share of the cycle.
 
 In an agent team the rate-limiting step is judging code. Generation's roughly free — the agent will produce more code than the team can review, on demand. The bottleneck is now whether the team can tell whether the code's right. That's a different kind of work, and most teams are under-equipped for it because they trained for the previous bottleneck.
