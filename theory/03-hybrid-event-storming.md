@@ -1,5 +1,6 @@
 # Hybrid Event Storming
 
+> [!IMPORTANT]
 > **TL;DR:** Pure in-harness event storming with agents under-reaches greenfield framing because the agents end up averaging the team's existing assumptions. Pure out-of-band storming with role-prompted agents under-reaches operational reality because none of the agents has read the codebase. The hybrid technique — out-of-band Stage 1, canvas Stage 2a, brownfield Stage 2b — recovers both. The delta between the out-of-band positions and the brownfield reality is the artefact that earns the methodology its place.
 
 ## A storm that didn't quite work
@@ -38,7 +39,33 @@ For brownfield work it's a fatal limitation. A team running OOB storming on a sy
 
 ## The hybrid
 
+Compare the three approaches at a glance:
+
+| Approach | Greenfield framing | Brownfield reality | Independent challenge | Failure mode |
+|---|---|---|---|---|
+| Pure in-harness | Under-reaches (smoothing) | Sees the codebase | None — single context window | Fluent and shallow |
+| Pure OOB | Strong (independent priors) | Misses entirely | Five role-positions disagree | Idealised model that drifts from code |
+| Hybrid | OOB Stage 1 covers it | Stage 2b ratifies | Stage 1 + 2a synthesis | Catches both — delta is the artefact |
+
 The hybrid technique runs OOB Stage 1 and brownfield Stage 2 in sequence, with a canvas stage in between, and treats the delta between Stage 1 and Stage 2 as the load-bearing artefact.
+
+```mermaid
+graph LR
+    Brief[Brief] --> S1[Stage 1<br/>OOB Positions]
+    S1 --> P[5 positions/*.md<br/>Independent role views]
+    P --> S2a[Stage 2a<br/>Canvas Synthesis]
+    S2a --> Cv[canvas-events<br/>canvas-context-map<br/>canvas-hot-spots]
+    Cv --> S2b[Stage 2b<br/>Brownfield Ratification]
+    S2b --> Bf[brownfield-assessment]
+    Cv --> D[The Delta]
+    Bf --> D
+    D --> R[Named, scoped<br/>refactors]
+
+    style S1 fill:#5DADE2,stroke:#333,color:#fff
+    style S2a fill:#52BE80,stroke:#333,color:#fff
+    style S2b fill:#A569BD,stroke:#333,color:#fff
+    style D fill:#FF6B35,stroke:#333,color:#fff,stroke-width:3px
+```
 
 **Stage 1 — out-of-band positions.** Five role-prompted agent sessions, run independently, each producing a written position from the brief. Greenfield framing is what this stage is for. Output: five `positions/*.md` files, one per role, around 1,500 words each, deliberately uninformed by the codebase.
 

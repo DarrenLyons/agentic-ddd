@@ -1,5 +1,6 @@
 # Taming Complexity with DDD
 
+> [!IMPORTANT]
 > **TL;DR:** AI agents have made code change cheap. The hidden bill is structural drift, accelerating faster than any human team has produced before. DDD's strategic patterns — bounded contexts, ubiquitous language, context maps — are designed for the things that should stay stable while everything inside them moves. Without that scaffolding, agentic work compounds entropy faster than value.
 
 ## The cost that nobody priced in

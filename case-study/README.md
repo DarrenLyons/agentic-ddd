@@ -1,5 +1,8 @@
 # SnazzyPay — a worked big-picture event storm
 
+> [!NOTE]
+> **Contents:** [What SnazzyPay is](#what-snazzypay-is) · [Why we storm it](#why-we-storm-it) · [What's in this directory](#whats-in-this-directory) · [Recommended reading order](#recommended-reading-order) · [A note on the citations](#a-note-on-the-citations)
+
 This is the case study the theory essays point at. It exists so the methodology has somewhere to land. SnazzyPay is invented; the modelling problem is not.
 
 ## What SnazzyPay is

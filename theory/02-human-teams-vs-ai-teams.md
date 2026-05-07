@@ -1,5 +1,6 @@
 # Human Teams vs AI Teams
 
+> [!IMPORTANT]
 > **TL;DR:** DDD was developed for human teams, and most of its value transfers cleanly to teams of agents. Some of it changes shape: knowledge silos become context-window silos. Some of it inverts: greenfield framing gets easier with agents, brownfield ratification gets harder. And the bottleneck shifts: from generation to evaluation. Teams that don't notice the shift end up with a generation surplus and an evaluation deficit.
 
 ## A scene from a Tuesday
@@ -11,6 +12,18 @@ By midday a second engineer has run a different agent on a different feature tou
 This is the new shape of the problem. Generation's faster than it's ever been. Evaluation's roughly as fast as it was. The gap has opened up, and most of what used to be called "engineering practice" was an unconscious balance between the two rates. When the rates change, the practice has to change with them.
 
 DDD is a body of practice. Some of it survives the rate change unaltered. Some of it has to be reshaped. Some of it inverts. This essay sorts the three.
+
+The map:
+
+| Practice or pattern | Human teams | Agent teams | Verdict |
+|---|---|---|---|
+| Ubiquitous language | Clarity at handoff | Anchor for context windows | Translates directly |
+| Bounded contexts | Scaling across teams | Scaling at machine speed | Translates directly |
+| Knowledge silos | Person-shaped pathology | Context-window-shaped pathology | Changes shape |
+| ADRs and READMEs | Future-human reference | Agent context-loading | Changes shape |
+| Greenfield framing | Hard for humans | Easy for agents | Inverts |
+| Brownfield ratification | Tractable for humans | Bad for agents | Inverts |
+| Bottleneck location | Generation (writing code) | Evaluation (judging code) | Inverts (biggest) |
 
 ## What translates directly
 

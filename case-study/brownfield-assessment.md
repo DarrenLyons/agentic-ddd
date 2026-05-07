@@ -2,6 +2,14 @@
 
 > Stage 2b output. The canvas walked against the implied SnazzyPay codebase. Where the canvas and the code agree, the cost of any reshape is bounded; where they disagree, the disagreement is the unit of work. Citations resolve against [`./.snazzypay-canonical.md`](./.snazzypay-canonical.md). Three named deltas anchor the argument. Six broader observations sit alongside.
 
+> [!NOTE]
+> **Contents:**
+> - [How this assessment was produced](#how-this-assessment-was-produced)
+> - **Three named deltas** — [Delta 1: invoice_id constructor](#delta-1--function-takes-invoice_id-from-inside-a-billingrun-constructor) · [Delta 2: NOT NULL FK](#delta-2--database-constraint-ties-invoice-rows-to-billingrun-rows) · [Delta 3: test fixture naming](#delta-3--test-fixture-names-a-billingrun-instance-invoice)
+> - **Six observations** — [4: CreditMemo + BillingRun](#observation-4--creditmemo-creation-requires-a-billingrun) · [5: tax-rule version stamps](#observation-5--tax-rule-lookup-reads-current-rules-without-version-stamp) · [6: VAT B2B reverse charge](#observation-6--vat-b2b-reverse-charge-is-conditional-on-customertax_status) · [7: proration branches](#observation-7--proration-formulas-are-conditional-branches-in-one-function) · [8: audit log reads](#observation-8--audit-log-reads-into-core-state) · [9: pause/resume](#observation-9--pauseresume-credit-memo-query-is-awkward)
+> - [What the assessment did not surface](#what-the-assessment-did-not-surface)
+> - [What this assessment leads to](#what-this-assessment-leads-to)
+
 ## How this assessment was produced
 
 The team reconvened in Stage 2b after the canvas was ratified. The architect drove the codebase walk; the product owner, the domain expert, and compliance asked the questions; user research observed and pinned the seller-vocabulary mismatches as they surfaced. For each event on [`canvas-events.md`](./canvas-events.md) and each relationship on [`canvas-context-map.md`](./canvas-context-map.md), the room asked: does the code agree, and if not, where exactly does it disagree?
