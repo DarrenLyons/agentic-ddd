@@ -58,14 +58,9 @@ Event storming is Alberto Brandolini's (*Introducing EventStorming*, Leanpub). T
 
 The agent / skill / hook architecture the toolkit assumes is Anthropic's Claude Code ecosystem. The toolkit drops into a Claude Code project; the methodology generalises beyond it.
 
-## Licences
+## Licence
 
-Two licences ship with the repo:
-
-- **MIT** ([`LICENSE-CODE`](./LICENSE-CODE)) for code — the toolkit's skills, agents, prompts, and templates. Lift, modify, ship.
-- **CC-BY-4.0** ([`LICENSE-CONTENT`](./LICENSE-CONTENT)) for prose — essays, case study, READMEs, glossary, further-reading, this README. Cite, don't rebadge.
-
-The split is deliberate: the toolkit should drop into other people's projects without friction; the prose carries the argument.
+[MIT](./LICENSE). Lift, modify, ship — code, skills, agents, prompts, templates, and prose alike. The standard MIT attribution requirement applies. Social expectation: if you quote the essays or case study at length, credit the codebook and link back; don't rebadge the prose as your own argument.
 
 ## Contributing
 

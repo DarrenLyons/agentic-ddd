@@ -62,9 +62,13 @@ Before submitting, run a project-name and domain-term grep over your changed fil
 Examples that read like they came straight from your day job will be asked to be
 genericised before merge.
 
-## Two licences
+## Licence
 
-Code in `toolkit/skills/`, `toolkit/agents/`, `toolkit/prompts/`, and
-`toolkit/templates/` is MIT-licensed. Prose everywhere else is CC-BY-4.0. PRs that
-mix substantial code and prose changes should be aware of both — see `LICENSE-CODE`
-and `LICENSE-CONTENT`.
+The repo ships under [MIT](./LICENSE) — code, skills, agents, prompts, templates,
+and prose alike. The legal terms are the standard MIT ones: attribution required,
+no warranty, no liability.
+
+The social expectation runs slightly further than the licence text: if you quote
+the essays or case study at length, credit the codebook and link back. Don't
+rebadge the prose as your own argument. It's a norm, not a clause — but it matters
+for the codebook to keep an identifiable centre of gravity.

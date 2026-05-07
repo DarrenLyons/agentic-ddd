@@ -4,7 +4,7 @@ All notable changes to this codebook are recorded here. The repo uses semantic v
 
 ## [v1.0] — 2026-05-06
 
-Initial public release. The v1 cut covers the why (theory), the worked example (case study), and the methodology (toolkit), with the supporting layer of glossary, further-reading, contributing, and licences.
+Initial public release. The v1 cut covers the why (theory), the worked example (case study), and the methodology (toolkit), with the supporting layer of glossary, further-reading, contributing, and licence.
 
 ### Added
 
@@ -36,7 +36,7 @@ Initial public release. The v1 cut covers the why (theory), the worked example (
 - [`glossary.md`](./glossary.md) — DDD foundations and repo-specific terms, alphabetised, cross-linked to the artefacts where each term carries the most weight.
 - [`further-reading.md`](./further-reading.md) — opinionated reading list across DDD foundations, event storming, strategic patterns and architectural thinking, AI-agentic engineering, and OSS reference repos.
 - [`CONTRIBUTING.md`](./CONTRIBUTING.md) — what the repo welcomes, what it doesn't, and the substantive-addition process.
-- [`LICENSE-CODE`](./LICENSE-CODE) (MIT) and [`LICENSE-CONTENT`](./LICENSE-CONTENT) (CC-BY-4.0) — the two-licence split.
+- [`LICENSE`](./LICENSE) — MIT for the whole repo (code, skills, agents, prompts, templates, and prose).
 - `.github/pull_request_template.md` — the PR template with the four-line provenance checklist.
 - `.github/DISCUSSION_TEMPLATE/ideas.yml` — the Ideas-discussion template for substantive proposals.
 
