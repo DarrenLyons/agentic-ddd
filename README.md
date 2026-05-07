@@ -1,38 +1,36 @@
 # agentic-ddd
 
-> An opinionated codebook for using DDD discovery techniques to tame complexity in AI-agentic engineering — with the skills, agents, prompts and templates that put the methodology into practice.
+> A codebook for keeping software understandable when AI agents are doing most of the typing.
 
-## What this is
+## The short version
 
-Three claims:
+AI agents have made changing code cheap. The thing that hasn't got cheap is making sure the change is the *right* one. Bad calls now stack up faster than humans used to notice them, and the result is software that drifts into shapes nobody chose.
 
-1. AI agents have made code change cheap. The cost that hasn't collapsed is the cost of getting the change wrong, and the rate at which structure drifts has gone up.
-2. DDD's strategic patterns — bounded contexts, ubiquitous language, context maps — are the cheapest known way to keep structure stable while everything inside it moves quickly.
-3. Event storming, particularly in a hybrid out-of-band-then-in-harness shape, is the discovery technique that makes those patterns concrete for a real product, with agents in the loop.
+This repo argues that an old set of techniques — Domain-Driven Design's strategic patterns, with event storming as the discovery method — works *harder* when agents are in the loop, not less. Three short essays make the case. A worked example (SnazzyPay, an invented subscription-billing platform) shows the methodology end to end. A drop-in toolkit lets you adopt it on your own project.
 
-The repo lays the three claims out as essays, demonstrates them on a worked case study, and ships the toolkit that lets you adopt the methodology on your own product. It is not a generic DDD textbook; there are good ones, and the [`further-reading.md`](./further-reading.md) at the root points at them.
+It is not a generic DDD textbook. There are good ones already; [`further-reading.md`](./further-reading.md) points at them.
 
-## Four reading paths
+## Where to start
 
-**If you want the methodology, ready to drop in.** Go straight to [`toolkit/`](./toolkit/). The SKILL file at [`toolkit/skills/event-storm/SKILL.md`](./toolkit/skills/event-storm/SKILL.md) is the procedure end to end. The brief template at [`toolkit/templates/brief-template/`](./toolkit/templates/brief-template/) is what you fill in for your own product. The role prompts at [`toolkit/prompts/`](./toolkit/prompts/) drop into `claude -p` runs for Stage 1. The agent files at [`toolkit/agents/`](./toolkit/agents/) are the in-harness exemplars to specialise.
+**Want the methodology, ready to drop in?** Open [`toolkit/`](./toolkit/). The skill at [`toolkit/skills/event-storm/SKILL.md`](./toolkit/skills/event-storm/SKILL.md) is the procedure end to end. The brief template at [`toolkit/templates/brief-template/`](./toolkit/templates/brief-template/) is what you fill in for your product. The role prompts at [`toolkit/prompts/`](./toolkit/prompts/) drop straight into `claude -p`. The agents at [`toolkit/agents/`](./toolkit/agents/) are exemplars to specialise for your domain.
 
-**If you want the why before the how.** Read the three essays in [`theory/`](./theory/) in order. Essay 01 makes the case for DDD's strategic patterns in agent-shaped work. Essay 02 sorts which DDD practices transfer cleanly, which change shape, and which invert when the team is mostly agents. Essay 03 develops the hybrid event-storming technique the toolkit implements.
+**Want the why before the how?** Read the three essays in [`theory/`](./theory/) in order. Essay 01 makes the case. Essay 02 sorts which DDD techniques survive the move to agent teams, which change shape, and which invert. Essay 03 develops the hybrid event-storming technique the toolkit implements.
 
-**If you want a worked example before you commit.** Read [`case-study/`](./case-study/) end to end. SnazzyPay is an invented subscription-billing platform; the modelling problem is not. The case study walks the same methodology the toolkit ships, on a product that earns the rigour, and produces the artefacts in the same shapes the toolkit's templates expect.
+**Want a worked example before you commit?** Read [`case-study/`](./case-study/) end to end. SnazzyPay is invented; the modelling problem isn't. The case study walks the same methodology the toolkit ships, on a product that earns the rigour, and produces the artefacts in the shapes the toolkit's templates expect.
 
-**If you're new to DDD.** Read [`further-reading.md`](./further-reading.md) first to pick a starter (Vernon's *Distilled* is the shortest path), then come back to Essay 01. The essays assume you know what a bounded context is; the further-reading list assumes you don't, and tells you which book gets you there fastest. The [`glossary.md`](./glossary.md) at the root is the quick reference for terms used across the codebook.
+**New to DDD?** Read [`further-reading.md`](./further-reading.md) first to pick a starter — Vernon's *Distilled* is the shortest path — then come back to Essay 01. The [`glossary.md`](./glossary.md) at the root is your quick reference for terms used across the codebook.
 
 ## Directory tree
 
 ```
 agentic-ddd/
 ├── theory/             — three essays on why DDD's strategic patterns matter for agent work
-├── case-study/         — SnazzyPay, the worked example: brief, OOB positions, canvases, brownfield assessment, delta, recommendations, ADR
+├── case-study/         — SnazzyPay, the worked example: brief, positions, canvases, brownfield, delta, recommendations, ADR
 ├── toolkit/            — the methodology, ready to lift into your own project
 │   ├── skills/         — the event-storm skill as a single Claude Code SKILL.md
-│   ├── agents/         — Product Owner, Architect, Domain Expert agent exemplars
-│   ├── prompts/        — five OOB role prompts that mirror case-study/prompts 1:1
-│   └── templates/      — the seven-file brief skeleton you fill in for your product
+│   ├── agents/         — Product Owner, Architect, Domain Expert exemplars
+│   ├── prompts/        — five role prompts that mirror case-study/prompts 1:1
+│   └── templates/      — the brief skeleton you fill in for your product
 ├── docs/               — supporting images and diagrams
 ├── glossary.md         — DDD and repo-specific terms, alphabetised
 ├── further-reading.md  — opinionated reading list, not a bibliography
@@ -42,30 +40,33 @@ agentic-ddd/
 
 ## Install
 
-There is nothing to install. The repo is markdown, prompts, and Claude Code skill / agent files. To use the methodology on your own project:
+There is nothing to install — the repo is plain markdown plus Claude Code skill, agent, and prompt files. To use the methodology on your own product:
 
-1. Clone or fork the repo.
+1. Clone or fork.
 2. Copy [`toolkit/skills/event-storm/SKILL.md`](./toolkit/skills/event-storm/SKILL.md) into your project's `.claude/skills/event-storm/` directory (or wherever your harness picks up skills).
-3. Copy [`toolkit/templates/brief-template/`](./toolkit/templates/brief-template/) into your project, replace the `<!-- replace -->` blocks with your product's specifics, and you have a Stage 0 brief.
+3. Copy [`toolkit/templates/brief-template/`](./toolkit/templates/brief-template/) into your project and replace the `<!-- replace -->` blocks with your product's specifics — that's your Stage 0 brief.
 4. Copy [`toolkit/agents/`](./toolkit/agents/) into your project's `.claude/agents/` directory, then specialise each agent for your domain (the "fork this for your domain" section at the bottom of each agent file names the work).
-5. Run a storm. The SKILL file is the procedure.
+5. Run a storm. The skill file is the procedure.
 
-The role prompts at [`toolkit/prompts/`](./toolkit/prompts/) work with `claude -p` for Stage 1 OOB runs without any wiring. The agent files work as standard Claude Code agent definitions inside the harness.
+The prompts at [`toolkit/prompts/`](./toolkit/prompts/) work with `claude -p` for out-of-band Stage 1 runs without any further wiring.
 
 ## Provenance
 
-Three streams converge in this codebook.
+The DDD vocabulary — bounded context, ubiquitous language, context map, core domain — is Eric Evans's (*Domain-Driven Design*, 2003) and Vaughn Vernon's (*Implementing Domain-Driven Design*, 2013). The argument that these patterns matter *more* in agent-shaped work, not less, is the codebook's contribution.
 
-The DDD strategic-patterns vocabulary is Eric Evans's, from *Domain-Driven Design* (2003), and Vaughn Vernon's, from *Implementing Domain-Driven Design* (2013). The patterns the essays lean on — bounded context, ubiquitous language, context map, core domain — are theirs. The argument that these patterns matter more in agent-shaped work, not less, is the codebook's contribution.
+Event storming is Alberto Brandolini's (*Introducing EventStorming*, Leanpub). The hybrid technique in Essay 03 is a translation into the agent era; the format itself is unchanged.
 
-The event-storming format is Alberto Brandolini's, from *Introducing EventStorming* (Leanpub, ongoing). The phased structure, the colour-coded sticky-note vocabulary, the big-picture vs design-level distinction — all from him. The hybrid technique developed in Essay 03 is a translation of the format into the agent era; the format itself is unchanged.
-
-The agent / skill / hook architecture the toolkit assumes is Anthropic's Claude Code ecosystem. The toolkit is designed to drop into a Claude Code project; the methodology generalises beyond it. Citations, talks, and OSS reference repos are gathered in [`further-reading.md`](./further-reading.md).
+The agent / skill / hook architecture the toolkit assumes is Anthropic's Claude Code ecosystem. The toolkit drops into a Claude Code project; the methodology generalises beyond it.
 
 ## Licences
 
-Two licences ship with the repo. Code in [`toolkit/skills/`](./toolkit/skills/), [`toolkit/agents/`](./toolkit/agents/), [`toolkit/prompts/`](./toolkit/prompts/), and [`toolkit/templates/`](./toolkit/templates/) is MIT-licensed; see [`LICENSE-CODE`](./LICENSE-CODE). Prose everywhere else — the essays, the case study, the READMEs, the glossary, the further-reading list, this README — is CC-BY-4.0; see [`LICENSE-CONTENT`](./LICENSE-CONTENT). The split is deliberate: the toolkit should be lifted, modified, and shipped into other people's projects without friction; the prose carries the codebook's argument and should be cited rather than rebadged.
+Two licences ship with the repo:
+
+- **MIT** ([`LICENSE-CODE`](./LICENSE-CODE)) for code — the toolkit's skills, agents, prompts, and templates. Lift, modify, ship.
+- **CC-BY-4.0** ([`LICENSE-CONTENT`](./LICENSE-CONTENT)) for prose — essays, case study, READMEs, glossary, further-reading, this README. Cite, don't rebadge.
+
+The split is deliberate: the toolkit should drop into other people's projects without friction; the prose carries the argument.
 
 ## Contributing
 
-[`CONTRIBUTING.md`](./CONTRIBUTING.md) names what the repo welcomes (typo fixes, citations, sharpenings, retro entries from real storms), what it doesn't (scope expansion without prior Discussion, drift toward a generic textbook, voice "improvements"), and the process for substantive additions. Substantive additions go through a Discussion first; the Discussion is where the trade-offs get aired before code lands. Privacy expectations are spelt out there too: do not bring your employer's domain examples in.
+[`CONTRIBUTING.md`](./CONTRIBUTING.md) names what the repo welcomes — typo fixes, citations, sharpenings, retro entries from real storms — and what it doesn't — scope expansion without prior Discussion, drift toward a generic textbook, voice "improvements". Substantive additions start as a Discussion; that's where the trade-offs get aired before any code lands. Don't bring your employer's domain examples in.
