@@ -12,7 +12,7 @@ It is not a generic DDD textbook. There are good ones already; [`further-reading
 
 ## Where to start
 
-**Want the methodology, ready to drop in?** Open [`toolkit/`](./toolkit/). The skill at [`toolkit/skills/event-storm/SKILL.md`](./toolkit/skills/event-storm/SKILL.md) is the procedure end to end. The brief template at [`toolkit/templates/brief-template/`](./toolkit/templates/brief-template/) is what you fill in for your product. The role prompts at [`toolkit/prompts/`](./toolkit/prompts/) drop straight into `claude -p`. The agents at [`toolkit/agents/`](./toolkit/agents/) are exemplars to specialise for your domain.
+**Want the methodology, ready to drop in?** Open [`toolkit/`](./toolkit/). The skill at [`toolkit/skills/event-storm/SKILL.md`](./toolkit/skills/event-storm/SKILL.md) is the procedure end to end. The brief template at [`toolkit/templates/brief-template/`](./toolkit/templates/brief-template/) is what you fill in for your product. The role prompts at [`toolkit/prompts/`](./toolkit/prompts/) drop straight into a one-shot agent dispatch (Claude Code's `claude -p`, or your harness's equivalent). The agents at [`toolkit/agents/`](./toolkit/agents/) are exemplars to specialise for your domain.
 
 **Want the why before the how?** Read the three essays in [`theory/`](./theory/) in order. Essay 01 makes the case. Essay 02 sorts which DDD techniques survive the move to agent teams, which change shape, and which invert. Essay 03 develops the hybrid event-storming technique the toolkit implements.
 
@@ -27,7 +27,7 @@ agentic-ddd/
 ├── theory/             — three essays on why DDD's strategic patterns matter for agent work
 ├── case-study/         — SnazzyPay, the worked example: brief, positions, canvases, brownfield, delta, recommendations, ADR
 ├── toolkit/            — the methodology, ready to lift into your own project
-│   ├── skills/         — the event-storm skill as a single Claude Code SKILL.md
+│   ├── skills/         — the event-storm skill as a single SKILL.md (Claude Code shape, portable to any harness)
 │   ├── agents/         — Product Owner, Architect, Domain Expert exemplars
 │   ├── prompts/        — five role prompts that mirror case-study/prompts 1:1
 │   └── templates/      — the brief skeleton you fill in for your product
@@ -40,15 +40,15 @@ agentic-ddd/
 
 ## Install
 
-There is nothing to install — the repo is plain markdown plus Claude Code skill, agent, and prompt files. To use the methodology on your own product:
+There is nothing to install — the repo is plain markdown. The skill, agent, and prompt files use Claude Code conventions as the reference shape and adapt cleanly to other harnesses (Cursor, Cline, Aider, Codex CLI, plain LLM APIs). To use the methodology on your own product:
 
 1. Clone or fork.
-2. Copy [`toolkit/skills/event-storm/SKILL.md`](./toolkit/skills/event-storm/SKILL.md) into your project's `.claude/skills/event-storm/` directory (or wherever your harness picks up skills).
+2. Copy [`toolkit/skills/event-storm/SKILL.md`](./toolkit/skills/event-storm/SKILL.md) into wherever your harness picks up skills (Claude Code: `.claude/skills/event-storm/`; Cursor: `.cursor/rules/`; Cline: `.clinerules/`).
 3. Copy [`toolkit/templates/brief-template/`](./toolkit/templates/brief-template/) into your project and replace the `<!-- replace -->` blocks with your product's specifics — that's your Stage 0 brief.
-4. Copy [`toolkit/agents/`](./toolkit/agents/) into your project's `.claude/agents/` directory, then specialise each agent for your domain (the "fork this for your domain" section at the bottom of each agent file names the work).
+4. Copy [`toolkit/agents/`](./toolkit/agents/) into your harness's agent directory (Claude Code: `.claude/agents/`; Cursor: rule files in `.cursor/rules/`; other harnesses: see [`toolkit/README.md`](./toolkit/README.md#adapting-for-your-harness)). Specialise each agent for your domain — the "fork this for your domain" section at the bottom of each agent file names the work.
 5. Run a storm. The skill file is the procedure.
 
-The prompts at [`toolkit/prompts/`](./toolkit/prompts/) work with `claude -p` for out-of-band Stage 1 runs without any further wiring.
+The prompts at [`toolkit/prompts/`](./toolkit/prompts/) work in any one-shot agent dispatch — `claude -p` for Claude Code, equivalent commands for other harnesses, system messages for plain LLM APIs.
 
 ## Provenance
 
@@ -56,7 +56,7 @@ The DDD vocabulary — bounded context, ubiquitous language, context map, core d
 
 Event storming is Alberto Brandolini's (*Introducing EventStorming*, Leanpub). The hybrid technique in Essay 03 is a translation into the agent era; the format itself is unchanged.
 
-The agent / skill / hook architecture the toolkit assumes is Anthropic's Claude Code ecosystem. The toolkit drops into a Claude Code project; the methodology generalises beyond it.
+The agent / skill / hook architecture the toolkit uses as its reference shape is Anthropic's Claude Code ecosystem — well-documented, fully open, and the easiest to translate from. The methodology is harness-agnostic; adapter notes for Cursor, Cline, Aider, Codex CLI, and generic LLM APIs are in [`toolkit/README.md`](./toolkit/README.md#adapting-for-your-harness).
 
 ## Licence
 

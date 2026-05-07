@@ -25,7 +25,7 @@ Initial public release. The v1 cut covers the why (theory), the worked example (
 
 **Toolkit.** The fork-and-go layer under [`toolkit/`](./toolkit/):
 - [`toolkit/README.md`](./toolkit/README.md) — what's in the toolkit and how the three reading paths work.
-- [`toolkit/skills/event-storm/SKILL.md`](./toolkit/skills/event-storm/SKILL.md) — the event-storming methodology as a Claude Code skill, sanitised for public release.
+- [`toolkit/skills/event-storm/SKILL.md`](./toolkit/skills/event-storm/SKILL.md) — the event-storming methodology as an executable skill in Claude Code's SKILL.md format. Harness-agnostic content; portable to Cursor, Cline, Aider, and other agentic harnesses (see `toolkit/README.md` for adapter notes).
 - Agents × 3 under [`toolkit/agents/`](./toolkit/agents/): `product-owner.md`, `architect.md`, `domain-expert.md`. Each ends with a "fork this for your domain" section.
 - [`toolkit/agents/README.md`](./toolkit/agents/README.md) — the load-bearing message about agent specialisation.
 - Prompts × 5 under [`toolkit/prompts/`](./toolkit/prompts/): mirror `case-study/prompts/` 1:1, with placeholders for your product's specifics.

@@ -70,7 +70,7 @@ A domain object with an identity that persists over time. Distinct from a value 
 
 ### Event storming
 
-Alberto Brandolini's workshop format for surfacing a domain model collaboratively. Sticky notes on a wall, or their digital equivalent, in a phased sequence: events, then commands and policies, then aggregates, then context boundaries. The toolkit's [`toolkit/skills/event-storm/SKILL.md`](./toolkit/skills/event-storm/SKILL.md) is a sanitised version of the methodology as a Claude Code skill.
+Alberto Brandolini's workshop format for surfacing a domain model collaboratively. Sticky notes on a wall, or their digital equivalent, in a phased sequence: events, then commands and policies, then aggregates, then context boundaries. The toolkit's [`toolkit/skills/event-storm/SKILL.md`](./toolkit/skills/event-storm/SKILL.md) is the methodology as an executable skill (Claude Code shape; portable to any harness).
 
 ### Framing rules
 
@@ -94,11 +94,11 @@ Repo-specific. The technique Essay 03 develops: OOB Stage 1, in-harness canvas a
 
 ### In-harness
 
-Repo-specific. An event-storming session where the agent runs in the same Claude Code session as the human, with the codebase loaded. The right shape for Stage 2a and Stage 2b; the wrong shape for Stage 1 because the agent's "roles" are all played by the same conditioned context.
+Repo-specific. An event-storming session where the agent runs in the same harness session as the human, with the codebase loaded. The right shape for Stage 2a and Stage 2b; the wrong shape for Stage 1 because the agent's "roles" are all played by the same conditioned context.
 
 ### Out-of-band (OOB)
 
-Repo-specific. An event-storming session where each role agent runs in its own independent `claude -p` invocation. No shared context. The right shape for Stage 1 because the role positions disagree honestly; the wrong shape for Stage 2b because no agent has read the code.
+Repo-specific. An event-storming session where each role agent runs in its own independent one-shot dispatch (Claude Code: `claude -p`; equivalent for other harnesses). No shared context. The right shape for Stage 1 because the role positions disagree honestly; the wrong shape for Stage 2b because no agent has read the code.
 
 ### Pivotal event
 

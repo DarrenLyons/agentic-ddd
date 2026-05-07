@@ -144,18 +144,29 @@ operational chapters (deployment, observability) are good but less unique.
 ### Anthropic — *Claude Code documentation*
 
 **What it's good for:** the load-bearing prior art for the agent / skill / hook
-architecture this codebook builds on. Read the agent definitions section, the
-skills section, and the hooks section; the rest is reference material.
+architecture this codebook uses as its reference shape. Read the agent definitions
+section, the skills section, and the hooks section; the rest is reference material.
 
 **Why I recommend it:** this codebook isn't claiming to invent agentic
 engineering — it's claiming that DDD's strategic patterns translate well to it.
 Reading the underlying architecture makes the claim checkable.
 
-**Who it's not for:** anyone who isn't using Claude Code. The general patterns
-generalise; the specifics don't.
+**Who it's not for:** anyone who's already fluent in another agentic harness
+(Cursor, Cline, Aider, Codex CLI) and just wants the methodology — the patterns
+generalise, but the docs lean Claude-Code-specific. The methodology essays and
+the case study are the harness-agnostic reading.
 
 **Caveat:** the docs change. Reference the version-tagged URL where it matters,
 not the rolling-latest one.
+
+### Documentation for other agentic harnesses
+
+If you're using something other than Claude Code, the equivalent documentation is
+worth the same read for your own harness's agent / skill / context conventions.
+The methodology in this codebook applies to any of them; only the file shapes
+differ. Cursor's rules documentation, Cline's rule format reference, and Aider's
+conventions guide are the natural companions for those ecosystems. Codex CLI and
+the OpenAI agent SDKs document their own equivalents.
 
 ### *Selected essays from the field*
 

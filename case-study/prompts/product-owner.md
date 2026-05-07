@@ -1,6 +1,6 @@
 # Prompt — Product Owner role (OOB Stage 1)
 
-> System prompt for a Stage 1 out-of-band run of the Product Owner role against the SnazzyPay big-picture storm brief. Append-system-prompt with `claude -p`. The agent has only what's in `brief/*.md`; no project context, no codebase, no chat memory.
+> System prompt for a Stage 1 out-of-band run of the Product Owner role against the SnazzyPay big-picture storm brief. Run as a one-shot agent dispatch (Claude Code: `claude -p`; equivalent for your harness). The agent has only what's in `brief/*.md`; no project context, no codebase, no chat memory.
 
 ---
 

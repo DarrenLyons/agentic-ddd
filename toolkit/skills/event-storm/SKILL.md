@@ -1,6 +1,6 @@
 ---
 name: event-storm
-description: Facilitate a DDD event storming exercise to produce a shared domain model — event timeline, aggregate map, bounded context map, example cards, glossary updates, and an ADR. Supports focused and big-picture scope, plus in-harness, out-of-band (`claude -p`), and hybrid architectures.
+description: Facilitate a DDD event storming exercise to produce a shared domain model — event timeline, aggregate map, bounded context map, example cards, glossary updates, and an ADR. Supports focused and big-picture scope, plus in-harness, out-of-band, and hybrid architectures. Reference shape is Claude Code; portable to any agentic harness.
 user-invocable: true
 ---
 
@@ -31,7 +31,7 @@ A `<slug>` is a short kebab-case identifier (e.g. `subscription-lifecycle`, `who
 ### Flags
 
 - **`--mode=focused | big-picture`** — *scope*. Focused (default) targets a known bounded context and runs Phases 0–5. Big-picture targets the whole product to discover contexts and runs Phases 0–2 plus context discovery.
-- **`--arch=in-harness | out-of-band | hybrid`** — *architecture*. In-harness (default) uses a Claude Code agent team with full project context. Out-of-band uses one `claude -p` call per role from a clean cwd for genuine independence. Hybrid runs out-of-band positions first, then loads them into the in-harness team for stress-testing.
+- **`--arch=in-harness | out-of-band | hybrid`** — *architecture*. In-harness (default) uses an agent team with full project context (reference shape: Claude Code agents; equivalent in any harness with multi-agent or multi-context support). Out-of-band uses one isolated dispatch per role from a clean cwd for genuine independence (reference command: `claude -p`; equivalent for other harnesses). Hybrid runs out-of-band positions first, then loads them into the in-harness team for stress-testing.
 
 Scope and architecture are independent. Any combination is valid; some make more sense than others — see selection below.
 
@@ -43,9 +43,9 @@ Scope and architecture are independent. Any combination is valid; some make more
 
 ### Architecture selection
 
-**In-harness (default):** Claude Code agents in a shared team with persistent state across phases. Real-time riff via `SendMessage`. Fast, deep, leaky on greenfield framing — agents inherit project context, codebase, ADRs, and existing vocabulary. Use when the existing model is the right anchor: focused storms in known territory, mixed-mode strategy reviews, vocabulary cleanup.
+**In-harness (default):** agents in a shared team with persistent state across phases (Claude Code: agents with `SendMessage` for the real-time riff; other harnesses: the harness's equivalent shared-context multi-agent flow). Fast, deep, leaky on greenfield framing — agents inherit project context, codebase, ADRs, and existing vocabulary. Use when the existing model is the right anchor: focused storms in known territory, mixed-mode strategy reviews, vocabulary cleanup.
 
-**Out-of-band (`--arch=out-of-band`):** one `claude -p` call per role from a clean cwd, briefed only on the inputs you bundle. No project context, no inter-call riff. Genuinely independent positions — the harness leakage that anchors in-harness agents to existing vocabulary doesn't apply here. Use for greenfield projects (the very first storm), or to stress-test whether a stuck model has alternatives the in-harness team can't see. Cost: no riff dynamic, no shared memory across roles, no follow-up turns within a single call.
+**Out-of-band (`--arch=out-of-band`):** one isolated dispatch per role from a clean cwd, briefed only on the inputs you bundle (Claude Code: `claude -p`; other harnesses: the equivalent one-shot dispatch with no codebase context). No project context, no inter-call riff. Genuinely independent positions — the harness leakage that anchors in-harness agents to existing vocabulary doesn't apply here. Use for greenfield projects (the very first storm), or to stress-test whether a stuck model has alternatives the in-harness team can't see. Cost: no riff dynamic, no shared memory across roles, no follow-up turns within a single call.
 
 **Hybrid (`--arch=hybrid`):** Stage 1 produces independent positions out-of-band, Stage 2 loads them into the in-harness team for stress-testing against full project context. The valuable artefact is the *delta* between stages — what each side saw that the other missed. Use for deep architectural pivots and strategic rethinks across the product.
 
@@ -88,7 +88,7 @@ The agents are pattern-rich but don't know your users or domain specifics. Witho
 | user-researcher     | — | — | — | — | ★ | — |
 | engineer            | — | — | — | — | — | ★ |
 
-★ = participates. The facilitator (Claude Code, this skill) drives all phases. The decision-maker (e.g. CEO, product lead, lead architect — whoever owns the call) arbitrates between disagreements.
+★ = participates. The facilitator (this skill, running in your harness of choice) drives all phases. The decision-maker (e.g. CEO, product lead, lead architect — whoever owns the call) arbitrates between disagreements.
 
 The team is created once at Phase 1 kickoff and persists through Phase 5 — same agents, same context, accumulating across phases. Use `TeamCreate` with a name like `event-storm-<topic-slug>`.
 
@@ -418,7 +418,7 @@ Do not include vocabulary that is genuinely under review for this storm — that
 
 #### Stage 1 — Independent positions
 
-For each role, run one `claude -p` invocation:
+For each role, run one isolated dispatch with the brief as input and the role prompt as the system message. Reference shape (Claude Code):
 
 ```bash
 cd /tmp/storm-<slug>
@@ -427,7 +427,7 @@ cat brief/*.md | claude -p \
   > positions/<role>.md
 ```
 
-Each role produces an independent position document. No inter-call communication. Order doesn't matter; calls can be parallelised across roles.
+For Cursor, Cline, Aider, Codex CLI, or other harnesses, the mechanics differ but the shape is the same: an isolated chat with the brief loaded as context and the role prompt set as the system message. Each role produces an independent position document. No inter-call communication. Order doesn't matter; calls can be parallelised across roles.
 
 A role prompt should: state the role identity, frame the question (what's being asked), list the expected output sections (events timeline, candidate aggregates or contexts depending on scope, open questions), and remind the agent it has only the brief — no other context.
 
