@@ -58,4 +58,4 @@ The following are explicitly out of scope for v1 and tracked for the next releas
 
 ---
 
-[v1.0]: https://example.invalid/v1.0
+[v1.0]: https://github.com/DarrenLyons/agentic-ddd/releases/tag/v1.0
