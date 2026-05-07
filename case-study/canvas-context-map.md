@@ -95,23 +95,23 @@ The anticorruption-layer label is deliberate. The cores should not be aware that
 ```mermaid
 flowchart TB
     subgraph Cores
-        SL["Subscription Lifecycle<br/>(structural core)"]
-        BO["Billing Outcome<br/>(experiential core)"]
-        TPT["Tax and Proration<br/>Tracking (calc. core)"]
+        SL["Subscription Lifecycle<br/>(structural core)"]:::core
+        BO["Billing Outcome<br/>(experiential core)"]:::core
+        TPT["Tax and Proration<br/>Tracking (calc. core)"]:::core
     end
 
     subgraph "Compliance overlay"
-        CO["Compliance<br/>(cross-cutting)"]
+        CO["Compliance<br/>(cross-cutting)"]:::overlay
     end
 
     subgraph "Supporting contexts"
-        TC["Tax Computation"]
-        TR["Tax Rules<br/>(canonical-record candidate)"]
-        PP["Payment Pipeline"]
-        CP["Customer Profile"]
-        PC["Plan Catalog"]
-        DA["Default Assumptions"]
-        Onb["Onboarding"]
+        TC["Tax Computation"]:::supporting
+        TR["Tax Rules<br/>(canonical-record candidate)"]:::candidate
+        PP["Payment Pipeline"]:::supporting
+        CP["Customer Profile"]:::supporting
+        PC["Plan Catalog"]:::supporting
+        DA["Default Assumptions"]:::supporting
+        Onb["Onboarding"]:::supporting
     end
 
     Onb -->|writes| CP
@@ -133,6 +133,11 @@ flowchart TB
     TPT -.published events.-> CO
     DA -.fallback events.-> CO
     Onb -.confirmation events.-> CO
+
+    classDef core fill:#FF6B35,stroke:#333,color:#fff,stroke-width:3px
+    classDef overlay fill:#A569BD,stroke:#333,color:#fff,stroke-width:2px
+    classDef supporting fill:#5DADE2,stroke:#333,color:#fff
+    classDef candidate fill:#FCF3CF,stroke:#333,color:#000,stroke-dasharray: 5 3
 ```
 
 ## What this map argues
